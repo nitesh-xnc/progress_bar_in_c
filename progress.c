@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<unistd.h>
 #include<stdlib.h>
+#include<time.h>
 
 const int BAR_LENGTH = 100;
 const int MAX_TASKS = 5;
@@ -16,17 +17,18 @@ void clear_screen();
 
 int main(){
     Task tasks[MAX_TASKS];
+    srand(time(NULL));
     for(int i=0; i<MAX_TASKS; i++){
         tasks[i].id = i+1;
         tasks[i].progress = 0;
-        tasks[i].step = 9;
+        tasks[i].step = rand() % 5 + 1;
     }
 
     int tasks_incomplete = 1;
     while (tasks_incomplete){
         tasks_incomplete = 0;
         clear_screen();
-        for(int i=0; i<MAX_TASKS; i++){`
+        for(int i=0; i<MAX_TASKS; i++){
             tasks[i].progress += tasks[i].step;
             if(tasks[i].progress > 100){
                 tasks[i].progress = 100;
